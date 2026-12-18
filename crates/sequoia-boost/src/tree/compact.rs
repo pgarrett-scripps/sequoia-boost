@@ -829,7 +829,7 @@ mod tests {
             }
         }
         let n = rows.len() / 2;
-        assert!(n % LANES != 0, "layout must exercise a tail");
+        assert!(!n.is_multiple_of(LANES), "layout must exercise a tail");
         let (lanes, tail) = split_lanes(&rows, 2);
         for (t, tree) in trees.iter().enumerate() {
             let mut ids = vec![0u32; n];

@@ -93,7 +93,7 @@ pub(crate) fn rowwise_gradient<K>(
         );
     };
     let chunk_values = GRADIENT_CHUNK_ROWS * n_outputs;
-    if out.len() % chunk_values == 0 {
+    if out.len().is_multiple_of(chunk_values) {
         out.par_chunks_mut(chunk_values)
             .enumerate()
             .for_each(|(index, out)| run_chunk(index * GRADIENT_CHUNK_ROWS, out));

@@ -240,7 +240,7 @@ impl DMatrix {
     /// Attach a per-instance base margin (raw prediction offset, `len == n_rows`
     /// for single-output objectives).
     pub fn with_base_margin(mut self, base_margin: &[f32]) -> Result<Self> {
-        if base_margin.is_empty() || base_margin.len() % self.n_rows != 0 {
+        if base_margin.is_empty() || !base_margin.len().is_multiple_of(self.n_rows) {
             return Err(SequoiaError::invalid_param(
                 "base_margin",
                 "length must be a non-zero multiple of n_rows",

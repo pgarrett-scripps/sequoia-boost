@@ -296,7 +296,7 @@ impl<'a> BinSearch<'a> {
         let (start, end) = self.cuts.feature_bins(f);
         let level1 = &self.level1[self.level1_offset[f]..self.level1_offset[f + 1]];
         let mut block = 0;
-        for chunk in level1.chunks_exact(SEARCH_BLOCK) {
+        for chunk in level1.as_chunks::<SEARCH_BLOCK>().0 {
             block += crate::simd::count_le(chunk, value);
         }
         let padded = &self.padded[self.padded_offset[f]..self.padded_offset[f + 1]];

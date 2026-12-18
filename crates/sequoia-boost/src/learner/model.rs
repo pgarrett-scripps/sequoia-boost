@@ -657,7 +657,7 @@ impl BoostedModel {
 /// Rows per prediction block: the block's feature rows stay in cache while
 /// every tree walks them. Must be a multiple of [`LANES`].
 const PREDICT_BLOCK_ROWS: usize = 256;
-const _: () = assert!(PREDICT_BLOCK_ROWS % LANES == 0);
+const _: () = assert!(PREDICT_BLOCK_ROWS.is_multiple_of(LANES));
 
 /// Widest CSR matrix that is densified block-by-block for prediction. Wider
 /// matrices fall back to per-lookup row scans.
