@@ -287,50 +287,116 @@ macro_rules! setter {
 }
 
 impl TrainingParamsBuilder {
-    setter!(/// Set the booster kind.
-        booster, BoosterKind);
-    setter!(/// Set the number of worker threads (`0` = global pool).
-        nthread, usize);
-    setter!(/// Set the RNG seed.
-        seed, u64);
-    setter!(/// Set the number of classes (multiclass objectives).
-        num_class, usize);
-    setter!(/// Set the learning rate (`eta`).
-        eta, f64);
-    setter!(/// Set the minimum split loss (`gamma`).
-        gamma, f64);
-    setter!(/// Set the maximum tree depth.
-        max_depth, usize);
-    setter!(/// Set the maximum number of leaves (lossguide).
-        max_leaves, usize);
-    setter!(/// Set the minimum child hessian weight.
-        min_child_weight, f64);
-    setter!(/// Set the maximum delta step.
-        max_delta_step, f64);
-    setter!(/// Set the row subsample ratio.
-        subsample, f64);
-    setter!(/// Set the per-tree column subsample ratio.
-        colsample_bytree, f64);
-    setter!(/// Set the per-level column subsample ratio.
-        colsample_bylevel, f64);
-    setter!(/// Set the per-node column subsample ratio.
-        colsample_bynode, f64);
-    setter!(/// Set the L2 regularization (`lambda`).
-        lambda, f64);
-    setter!(/// Set the L1 regularization (`alpha`).
-        alpha, f64);
-    setter!(/// Set the positive-class weight scaling.
-        scale_pos_weight, f64);
-    setter!(/// Set the tree construction method.
-        tree_method, TreeMethod);
-    setter!(/// Set the tree growth policy.
-        grow_policy, GrowPolicy);
-    setter!(/// Set the maximum histogram bins per feature.
-        max_bin, usize);
-    setter!(/// Set the DART per-round drop rate (`rate_drop`).
-        rate_drop, f64);
-    setter!(/// Set the DART dropout-skip probability (`skip_drop`).
-        skip_drop, f64);
+    setter!(
+        /// Set the booster kind.
+        booster,
+        BoosterKind
+    );
+    setter!(
+        /// Set the number of worker threads (`0` = global pool).
+        nthread,
+        usize
+    );
+    setter!(
+        /// Set the RNG seed.
+        seed,
+        u64
+    );
+    setter!(
+        /// Set the number of classes (multiclass objectives).
+        num_class,
+        usize
+    );
+    setter!(
+        /// Set the learning rate (`eta`).
+        eta,
+        f64
+    );
+    setter!(
+        /// Set the minimum split loss (`gamma`).
+        gamma,
+        f64
+    );
+    setter!(
+        /// Set the maximum tree depth.
+        max_depth,
+        usize
+    );
+    setter!(
+        /// Set the maximum number of leaves (lossguide).
+        max_leaves,
+        usize
+    );
+    setter!(
+        /// Set the minimum child hessian weight.
+        min_child_weight,
+        f64
+    );
+    setter!(
+        /// Set the maximum delta step.
+        max_delta_step,
+        f64
+    );
+    setter!(
+        /// Set the row subsample ratio.
+        subsample,
+        f64
+    );
+    setter!(
+        /// Set the per-tree column subsample ratio.
+        colsample_bytree,
+        f64
+    );
+    setter!(
+        /// Set the per-level column subsample ratio.
+        colsample_bylevel,
+        f64
+    );
+    setter!(
+        /// Set the per-node column subsample ratio.
+        colsample_bynode,
+        f64
+    );
+    setter!(
+        /// Set the L2 regularization (`lambda`).
+        lambda,
+        f64
+    );
+    setter!(
+        /// Set the L1 regularization (`alpha`).
+        alpha,
+        f64
+    );
+    setter!(
+        /// Set the positive-class weight scaling.
+        scale_pos_weight,
+        f64
+    );
+    setter!(
+        /// Set the tree construction method.
+        tree_method,
+        TreeMethod
+    );
+    setter!(
+        /// Set the tree growth policy.
+        grow_policy,
+        GrowPolicy
+    );
+    setter!(
+        /// Set the maximum histogram bins per feature.
+        max_bin,
+        usize
+    );
+    setter!(
+        /// Set the DART per-round drop rate (`rate_drop`).
+        rate_drop,
+        f64
+    );
+    setter!(
+        /// Set the DART dropout-skip probability (`skip_drop`).
+        skip_drop,
+        f64
+    );
 
     /// Set the objective by name (e.g. `"binary:logistic"`).
     pub fn objective(mut self, name: impl Into<String>) -> Self {

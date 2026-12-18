@@ -6,6 +6,11 @@ All notable changes to `sequoia-boost` are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Minimum supported Rust version raised from 1.86 to 1.88, because current
+  `postcard` and `proptest` releases require it.
+
 ## [0.3.0] - 2026-10-12
 
 ### Added
